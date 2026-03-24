@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auditoría 5S - Hyundai Coatzacoalcos</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+    <style>
+        :root {
+            --hyundai-blue: #002C5F;
+            --hyundai-light-blue: #00AAD2;
+            --silver: #E4E4E4;
+            --white: #ffffff;
+            --bg-body: #f4f7f9;
+            --danger-red: #d9534f;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            background-color: var(--bg-body);
+            overflow: hidden;
+        }
+
+        aside {
+            width: 250px;
+            background-color: var(--hyundai-blue);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+            z-index: 110;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+        }
+
+        aside.collapsed { margin-left: -250px; }
+
+        .sidebar-header {
+            padding: 25px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-header h1 { 
+            margin: 0;
+            font-size: 1.2rem; 
+            letter-spacing: 2px;
+            color: var(--hyundai-light-blue);
+        }
+
+        nav { flex-grow: 1; overflow-y: auto; padding: 10px 0; }
+
+        .nav-item {
+            padding: 12px 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255,255,255,0.7);
+            border-left: 4px solid transparent;
+        }
+
+        .nav-item:hover { background: rgba(255,255,255,0.05); color: white; }
+
+        .nav-item.active {
+            background-color: rgba(0, 170, 210, 0.2);
+            border-left: 4px solid var(--hyundai-light-blue);
+            color: white;
+            font-weight: bold;
+        }
+
+        main { flex-grow: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+        header {
+            background-color: var(--white);
+            padding: 10px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--hyundai-blue);
+            z-index: 100;
+        }
+
+        .brand-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-title h2 {
+            margin: 0;
+            color: var(--hyundai-blue);
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .btn-menu {
+            background: var(--hyundai-blue);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .actions { display: flex; gap: 8px; }
+
+        button:not(.btn-menu) {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.75rem;
+            transition: 0.2s;
+            text-transform: uppercase;
+        }
+
+        .btn-save { background: var(--hyundai-blue); color: white; }
+        .btn-excel { background: #217346; color: white; }
+        .btn-pdf { background: var(--silver); color: var(--hyundai-blue); }
+        .btn-pdf-no { background: var(--danger-red); color: white; }
+
+        .scroll-container {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .current-area-banner {
+            background: var(--bg-body);
+            padding: 10px 20px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--hyundai-light-blue);
+        }
+
+        .current-area-banner h3 {
+            margin: 0;
+            color: var(--hyundai-blue);
+            font-size: 1.1rem;
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+        th { 
+            background: var(--hyundai-blue);
+            color: white; 
+            text-align: left; 
+            padding: 12px; 
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+        td { padding: 10px; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+
+        .sub-area-row { background: #f0f4f8; font-weight: bold; color: var(--hyundai-blue); }
+
+        select, input[type="text"] {
+            width: 100%;
+            padding: 7px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .cumple-si { background: #d4edda !important; color: #155724; font-weight: bold; }
+        .cumple-no { background: #f8d7da !important; color: #721c24; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<aside id="sidebar">
+    <div class="sidebar-header">
+        <h1>MENÚ AUDITORÍA</h1>
+    </div>
+    <nav id="areaMenu"></nav>
+</aside>
+
+<main>
+    <header>
+        <div class="brand-title">
+            <button class="btn-menu" onclick="toggleMenu()">☰</button>
+            <h2>Hyundai Coatzacoalcos</h2>
+        </div>
+        <div class="actions">
+            <button class="btn-save" onclick="manualSave()">Guardar</button>
+            <button class="btn-excel" onclick="exportExcel()">Excel</button>
+            <button class="btn-pdf" onclick="exportPDF(false)">PDF Todo</button>
+            <button class="btn-pdf-no" onclick="exportPDF(true)">Hallazgos NO</button>
+        </div>
+    </header>
+
+    <div class="scroll-container">
+        <div class="card">
+            <div class="current-area-banner">
+                <h3 id="currentAreaTitle">Cargando aplicación...</h3>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 20%;">Ubicación</th>
+                        <th style="width: 35%;">Aspecto</th>
+                        <th style="width: 15%;">Estado</th>
+                        <th style="width: 30%;">Observaciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwIKmzFdPPArTV8m5feCKUFkhPye6HH6rSMz3hcChPuge6RW085bVh9DDSBzKZ7wc5C/exec';
+    
+    const itVentas = ["Limpio", "Ordenado", "Escritorios en buen estado", "Equipo de cómputo funcionando", "Aire acondicionado funcionando", "Cables acomodados", "Teléfono funcionando", "Documentos ordenados", "Cajones ordenados", "Sin alimentos en el área", "Licencia visible", "Uniforme y gafete", "Uso de firma de correo oficial"];
+    const itAdmin = ["Limpio", "Ordenado", "Documentos organizados", "Equipos funcionan", "Aire acondicionado funciona", "Sin alimentos", "Cajones ordenados", "Teléfono funciona", "Uniforme y gafete", "Cables acomodados", "Uso de firma de correo oficial"];
+    const itPostventa = ["Limpio", "Ordenado", "Sin alimentos", "Aire acondicionado", "Gafete y uniforme", "Iluminación", "Escritorios en buen estado", "Equipo de cómputo funcionando", "Cables acomodados", "Teléfono funcionando", "Documentos ordenados", "Uso de firma de correo oficial"];
+    const itTecnico = ["Limpio", "Herramientas en su lugar", "Equipo funciona", "Área segura", "Sin alimentos", "Iluminación", "Rampas funcionan", "Área ordenado", "Uniforme", "Medidas de seguridad", "Protección a autos", "Bitácoras de mantenimiento", "Sin filtraciones de agua", "Paredes pintadas", "Licencia vigente"];
+    
+    const configuracionAreas = {
+        "VENTAS": { subareas: ["ESCRITORIO 1", "ESCRITORIO 2", "ESCRITORIO 3", "ESCRITORIO 4", "ESCRITORIO 5", "ESCRITORIO 6", "BARRA", "RECEPCIÓN", "GERENCIA"], items: itVentas },
+        "SNACK": { items: ["Limpio", "Máquina funciona", "Área ordenada", "Utensilios limpios", "Refrigerador funciona", "Aire acondicionado", "Sin comida caducada"] },
+        "REFACCIONES": { items: ["Limpio", "Piezas ordenadas", "Todo etiquetado", "Sin alimentos en el área", "Sin filtraciones de agua", "Paredes correctamente pintadas", "Teléfono funciona", "Equipo de cómputo funciona", "Líneas delimitadoras", "Tableros actualizados", "Iluminación", "Uso de firma de correo oficial"] },
+        "ASESORES": { items: ["Limpio", "Ordenado", "Aire acondicionado", "Sin alimentos en el área", "Escritorios en buen estado", "Equipo de cómputo funciona", "Teléfono funciona", "Cajones ordenados", "Lockers ordenados y en buen estado", "Uniforme y gafete", "Uso de cubre asientos y cubre volantes", "Iluminación", "Uso de firma de correo oficial"] },
+        "CAJA": { items: ["Limpio", "Ordenado", "Equipo funciona", "Sin alimentos en el área", "Uniforme y gafete", "Teléfono funciona", "Iluminación"] },
+        "BAÑOS": { items: ["Limpio", "Con papel y jabón", "Funcionan bien", "Sin malos olores", "Espejo limpio", "Papeleras vacías"] },
+        "ALMACÉN": { items: ["Limpio", "Ordenado", "Todo identificado", "Área segura", "Sin alimentos", "Iluminación", "Paredes correctamente pintadas", "Sin filtraciones de agua", "Líneas delimitadoras"] },
+        "COMEDOR": { items: ["Limpio", "Buena iluminación", "Ordenado", "Refrigerador limpio y funcionando", "Alacena ordenada", "Mesas en buen estado", "Basura en su lugar", "Aire acondicionado", "Alimentos bien guardados"] },
+        "ADMINISTRACIÓN": { subareas: ["FINANCIAMIENTOS", "AUXILIAR", "ADMINISTRATIVO", "BODEGA"], items: { "FINANCIAMIENTOS": itAdmin, "AUXILIAR": itAdmin, "ADMINISTRATIVO": itAdmin, "BODEGA": ["Iluminación", "Orden", "Limpieza"] } },
+        "BAÑOS TÉCNICOS": { items: ["Limpios", "Con papel y jabón", "Funcionan bien", "Sin malos olores", "Espejo limpio", "Papelera vacía"] },
+        "ADMON POSTVENTA": { subareas: ["CITAS", "HYP", "GERENCIA", "ATENCIÓN A CLIENTES", "ADMINISTRATIVO", "JEFE DE TALLER"], items: itPostventa },
+        "TALLER": { subareas: ["TÉCNICO 1", "TÉCNICO 2", "TÉCNICO 3", "TÉCNICO 4", "SERVICIO"], items: { "TÉCNICO 1": itTecnico, "TÉCNICO 2": itTecnico, "TÉCNICO 3": itTecnico, "TÉCNICO 4": itTecnico, "SERVICIO": ["Señalética correcta", "Tótem y letreros iluminados", "Sin cadenas en estacionamiento", "Estacionamiento sin autos propios", "Botes de basura ordenados"] } },
+        "LAVADO": { items: ["Limpio", "Ordenado", "Equipo funciona", "Productos en su lugar", "Equipos de protección", "Iluminación", "Licencia vigente"] },
+        "EXHIBICIÓN": { items: ["Autos ordenados", "Autos limpios", "Llaves controladas y etiquetadas", "Buena iluminación", "Limpieza del área", "Luneta limpia", "Cristales y fachada limpios", "Jardín arreglado", "Fachada iluminada", "Lista de precios", "Promocionales vigentes", "Horarios vigentes"] },
+        "DOCUMENTACIÓN": { items: ["Licencia de funcionamiento", "Uso de suelo", "REPUVE", "Protección civil", "Residuos peligrosos", "Organigrama", "Control de adhesión", "Seguro de plan de piso", "Licencia de chofer", "Placas y tarjeta", "Reporte de uso de demo"] },
+        "SISTEMAS": { items: ["Mensaje de bienvenida funcionando", "Internet funcionando", "Página web actualizada"] }
+    };
+
+    let currentArea = null;
+    let dataStore = {};
+
+    async function init() {
+        const menu = document.getElementById('areaMenu');
+        Object.keys(configuracionAreas).forEach(a => {
+            const btn = document.createElement('div');
+            btn.className = 'nav-item';
+            btn.innerText = a;
+            btn.onclick = () => loadArea(a);
+            menu.appendChild(btn);
+        });
+
+        document.getElementById('currentAreaTitle').innerText = "Cargando datos de la nube...";
+        try {
+            const response = await fetch(SCRIPT_URL);
+            const data = await response.json();
+            if(Object.keys(data).length > 0) {
+                dataStore = data;
+            }
+        } catch (error) {
+            console.log("Iniciando con formato limpio o error de conexión.");
+        }
+
+        loadArea("VENTAS");
+    }
+
+    function toggleMenu() { document.getElementById('sidebar').classList.toggle('collapsed'); }
+
+    function loadArea(name) {
+        if(currentArea !== null) saveCurrentAreaInfo();
+        currentArea = name;
+        document.getElementById('currentAreaTitle').innerText = "Área: " + name;
+        document.querySelectorAll('.nav-item').forEach(i => i.classList.toggle('active', i.innerText === name));
+        
+        const tbody = document.getElementById('tableBody');
+        tbody.innerHTML = '';
+        const config = configuracionAreas[name];
+
+        if(config.subareas) {
+            config.subareas.forEach(sub => {
+                const items = Array.isArray(config.items) ? config.items : config.items[sub];
+                items.forEach((asp, idx) => {
+                    const label = (idx === 0) ? sub : "";
+                    tbody.appendChild(createRow(label, asp, `${name}_${sub}_${idx}`, idx === 0));
+                });
+            });
+        } else {
+            config.items.forEach((asp, idx) => {
+                const label = (idx === 0) ? name : "";
+                tbody.appendChild(createRow(label, asp, `${name}_${idx}`, idx === 0));
+            });
+        }
+        loadAreaInfo();
+    }
+
+    function createRow(label, aspecto, rowId, isFirst) {
+        const row = document.createElement('tr');
+        row.setAttribute('data-id', rowId);
+        if(isFirst && label !== "") row.classList.add('sub-area-row');
+        row.innerHTML = `
+            <td>${label}</td>
+            <td>${aspecto}</td>
+            <td>
+                <select class="input-cumple" onchange="updateColor(this)">
+                    <option value="">-</option>
+                    <option value="SI">SI</option>
+                    <option value="NO">NO</option>
+                    <option value="N/A">N/A</option>
+                </select>
+            </td>
+            <td><input type="text" class="input-obs" placeholder="..."></td>
+        `;
+        return row;
+    }
+
+    function updateColor(select) {
+        select.classList.remove('cumple-si', 'cumple-no');
+        if (select.value === "SI") select.classList.add('cumple-si');
+        else if (select.value === "NO") select.classList.add('cumple-no');
+    }
+
+    function saveCurrentAreaInfo() {
+        if(!currentArea) return;
+        const rows = document.querySelectorAll("#tableBody tr[data-id]");
+        if(!dataStore[currentArea]) dataStore[currentArea] = {};
+        rows.forEach(row => {
+            const id = row.getAttribute('data-id');
+            dataStore[currentArea][id] = {
+                cumple: row.querySelector('.input-cumple').value,
+                obs: row.querySelector('.input-obs').value || ""
+            };
+        });
+    }
+
+    function loadAreaInfo() {
+        const saved = dataStore[currentArea];
+        if(!saved) return;
+        document.querySelectorAll("#tableBody tr[data-id]").forEach(row => {
+            const id = row.getAttribute('data-id');
+            if(saved[id]) {
+                const sel = row.querySelector('.input-cumple');
+                sel.value = saved[id].cumple || "";
+                row.querySelector('.input-obs').value = saved[id].obs || "";
+                updateColor(sel);
+            }
+        });
+    }
+
+    async function manualSave() { 
+        saveCurrentAreaInfo(); 
+        
+        const btn = document.querySelector('.btn-save');
+        btn.innerText = "Guardando...";
+        
+        try {
+            await fetch(SCRIPT_URL, {
+                method: 'POST',
+                body: JSON.stringify(dataStore),
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+            });
+            alert("✅ Información sincronizada en la nube.");
+        } catch (error) {
+            alert("❌ Hubo un error al sincronizar con la nube.");
+        } finally {
+            btn.innerText = "Guardar";
+        }
+    }
+
+    function exportExcel() {
+        saveCurrentAreaInfo();
+        let exportData = [["Área", "Ubicación", "Aspecto", "Estado", "Observaciones"]];
+        Object.keys(configuracionAreas).forEach(aName => {
+            const dataDelArea = dataStore[aName] || {};
+            const config = configuracionAreas[aName];
+            
+            const processItems = (items, subName) => {
+                items.forEach((asp, idx) => {
+                    const rid = subName ? `${aName}_${subName}_${idx}` : `${aName}_${idx}`;
+                    const d = dataDelArea[rid] || {cumple:"", obs:""};
+                    exportData.push([aName, subName || "General", asp, d.cumple, d.obs]);
+                });
+            };
+
+            if(config.subareas) config.subareas.forEach(s => processItems(Array.isArray(config.items) ? config.items : config.items[s], s));
+            else processItems(config.items);
+        });
+        const ws = XLSX.utils.aoa_to_sheet(exportData);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "Auditoria");
+        XLSX.writeFile(wb, "Auditoria_Hyundai.xlsx");
+    }
+
+    // FUNCIÓN PDF MEJORADA CON COLORES Y SEPARADORES
+    function exportPDF(onlyNo) {
+        saveCurrentAreaInfo();
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF('p', 'mm', 'a4');
+        let bodyData = [];
+        Object.keys(configuracionAreas).forEach(areaName => {
+            const config = configuracionAreas[areaName];
+            const dataDelArea = dataStore[areaName] || {};
+            let areaHasRows = false;
+            let areaRows = [];
+
+            const addRow = (sub, asp, rid) => {
+                const status = dataDelArea[rid]?.cumple || "-";
+                const obs = dataDelArea[rid]?.obs || "-";
+                if (onlyNo && status !== "NO") return;
+                areaRows.push([sub, asp, status, obs]);
+                areaHasRows = true;
+            };
+
+            if(config.subareas) {
+                config.subareas.forEach(sub => {
+                    const items = Array.isArray(config.items) ? config.items : config.items[sub];
+                    items.forEach((asp, idx) => addRow(sub, asp, `${areaName}_${sub}_${idx}`));
+                });
+            } else {
+                config.items.forEach((asp, idx) => addRow("General", asp, `${areaName}_${idx}`));
+            }
+
+            if(areaHasRows) {
+                // Fila de encabezado de área (Azul Hyundai)
+                bodyData.push([{ content: areaName, colSpan: 4, styles: { fillColor: [0, 44, 95], textColor: [255,255,255], fontStyle: 'bold', halign: 'center' } }]);
+                bodyData.push(...areaRows);
+            }
+        });
+
+        doc.setFontSize(16);
+        doc.setTextColor(0, 44, 95);
+        doc.text("Hyundai Coatzacoalcos - Reporte Auditoría 5S", 14, 15);
+        
+        doc.autoTable({
+            head: [["UBICACIÓN", "ASPECTO A EVALUAR", "ESTADO", "OBSERVACIONES"]],
+            body: bodyData,
+            startY: 25,
+            theme: 'grid',
+            styles: { fontSize: 7, cellPadding: 2 },
+            headStyles: { fillColor: [0, 170, 210], textColor: 255 },
+            columnStyles: {
+                0: { cellWidth: 25 },
+                1: { cellWidth: 'auto' },
+                2: { cellWidth: 15, halign: 'center' },
+                3: { cellWidth: 40 }
+            },
+            didParseCell: function (data) {
+                // Colores para los estados SI / NO
+                if (data.section === 'body' && data.column.index === 2) {
+                    if (data.cell.raw === 'SI') {
+                        data.cell.styles.fillColor = [212, 237, 218]; // Verde suave
+                        data.cell.styles.textColor = [21, 87, 36];
+                    } else if (data.cell.raw === 'NO') {
+                        data.cell.styles.fillColor = [248, 215, 218]; // Rojo suave
+                        data.cell.styles.textColor = [114, 28, 36];
+                        data.cell.styles.fontStyle = 'bold';
+                    }
+                }
+            }
+        });
+        doc.save(onlyNo ? "Hallazgos_Criticos_NO.pdf" : "Auditoria_Hyundai_Completa.pdf");
+    }
+
+    window.onload = init;
+</script>
+
+</body>
+</html>
