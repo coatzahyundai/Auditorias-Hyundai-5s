@@ -28,8 +28,25 @@
             overflow: hidden;
         }
 
+        /* LOGIN OVERLAY */
+        #loginOverlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: var(--hyundai-blue);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+        #loginOverlay h2 { margin-bottom: 20px; color: var(--hyundai-light-blue); text-transform: uppercase; letter-spacing: 1px; }
+        #loginOverlay input { padding: 12px; width: 250px; border-radius: 5px; border: none; margin-bottom: 10px; text-align: center; font-size: 1.1rem; }
+        #loginOverlay button { padding: 10px 25px; background: var(--hyundai-light-blue); color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; text-transform: uppercase; }
+
+        /* SIDEBAR */
         aside {
-            width: 250px;
+            width: 260px;
             background-color: var(--hyundai-blue);
             color: white;
             display: flex;
@@ -38,37 +55,22 @@
             z-index: 110;
             box-shadow: 2px 0 10px rgba(0,0,0,0.2);
         }
+        aside.collapsed { margin-left: -260px; }
 
-        aside.collapsed { margin-left: -250px; }
-
-        .sidebar-header {
-            padding: 25px;
-            text-align: center;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .sidebar-header h1 { 
-            margin: 0;
-            font-size: 1.2rem; 
-            letter-spacing: 2px;
-            color: var(--hyundai-light-blue);
-        }
+        .sidebar-header { padding: 25px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .sidebar-header h1 { font-size: 1.2rem; color: var(--hyundai-light-blue); margin: 0; letter-spacing: 2px; }
 
         nav { flex-grow: 1; overflow-y: auto; padding: 10px 0; }
-
         .nav-item {
             padding: 12px 20px;
             font-size: 0.8rem;
             cursor: pointer;
-            transition: 0.2s;
             text-transform: uppercase;
-            letter-spacing: 1px;
             color: rgba(255,255,255,0.7);
             border-left: 4px solid transparent;
+            transition: 0.2s;
         }
-
         .nav-item:hover { background: rgba(255,255,255,0.05); color: white; }
-
         .nav-item.active {
             background-color: rgba(0, 170, 210, 0.2);
             border-left: 4px solid var(--hyundai-light-blue);
@@ -76,120 +78,80 @@
             font-weight: bold;
         }
 
-        main { flex-grow: 1; display: flex; flex-direction: column; overflow: hidden; }
+        /* MAIN CONTENT */
+        main { flex-grow: 1; display: flex; flex-direction: column; overflow: hidden; width: 100%; }
 
         header {
             background-color: var(--white);
-            padding: 10px 30px;
+            padding: 10px 20px;
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
             border-bottom: 3px solid var(--hyundai-blue);
+            gap: 10px;
             z-index: 100;
         }
 
-        .brand-title {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
         .brand-title h2 {
-            margin: 0;
-            color: var(--hyundai-blue);
-            font-size: 1.5rem;
-            letter-spacing: 1px;
-            font-weight: 800;
-            text-transform: uppercase;
+            margin: 0; color: var(--hyundai-blue); font-size: 1.3rem; display: flex; align-items: center; gap: 10px; font-weight: 800; text-transform: uppercase;
+        }
+        .score-badge {
+            font-size: 0.9rem; color: var(--hyundai-light-blue); border: 1px solid var(--hyundai-light-blue);
+            padding: 3px 10px; border-radius: 4px; background: rgba(0, 170, 210, 0.05); font-weight: bold;
         }
 
-        .btn-menu {
-            background: var(--hyundai-blue);
-            color: white;
-            border: none;
-            padding: 8px 12px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 1.2rem;
+        .actions { display: flex; gap: 5px; flex-wrap: wrap; }
+        button {
+            padding: 8px 12px; border-radius: 4px; border: none; cursor: pointer;
+            font-weight: bold; font-size: 0.7rem; text-transform: uppercase; transition: 0.2s;
         }
-
-        .actions { display: flex; gap: 8px; }
-
-        button:not(.btn-menu) {
-            padding: 8px 15px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 0.75rem;
-            transition: 0.2s;
-            text-transform: uppercase;
-        }
-
+        .btn-menu { background: var(--hyundai-blue); color: white; font-size: 1.1rem; padding: 5px 10px; }
         .btn-save { background: var(--hyundai-blue); color: white; }
+        .btn-clear { background: #e67e22; color: white; }
         .btn-excel { background: #217346; color: white; }
         .btn-pdf { background: var(--silver); color: var(--hyundai-blue); }
         .btn-pdf-no { background: var(--danger-red); color: white; }
 
-        .scroll-container {
-            flex-grow: 1;
-            overflow-y: auto;
-            padding: 20px;
-        }
-
-        .card {
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            padding: 20px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+        .scroll-container { flex-grow: 1; overflow-y: auto; padding: 15px; }
+        .card { background: white; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); padding: 20px; max-width: 1200px; margin: 0 auto; }
 
         .current-area-banner {
-            background: var(--bg-body);
-            padding: 10px 20px;
-            border-radius: 6px;
-            margin-bottom: 20px;
+            background: #f8f9fa; padding: 12px; border-radius: 6px; margin-bottom: 20px;
             border-left: 5px solid var(--hyundai-light-blue);
         }
+        .current-area-banner h3 { margin: 0; font-size: 1.1rem; color: var(--hyundai-blue); }
 
-        .current-area-banner h3 {
-            margin: 0;
-            color: var(--hyundai-blue);
-            font-size: 1.1rem;
-        }
-
-        table { width: 100%; border-collapse: collapse; }
-        th { 
-            background: var(--hyundai-blue);
-            color: white; 
-            text-align: left; 
-            padding: 12px; 
-            font-size: 0.8rem;
-            text-transform: uppercase;
-        }
+        table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        th { background: var(--hyundai-blue); color: white; padding: 12px; font-size: 0.8rem; text-align: left; text-transform: uppercase; }
         td { padding: 10px; border-bottom: 1px solid #eee; font-size: 0.9rem; }
-
         .sub-area-row { background: #f0f4f8; font-weight: bold; color: var(--hyundai-blue); }
 
-        select, input[type="text"] {
-            width: 100%;
-            padding: 7px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-        }
-
+        select, input[type="text"] { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
         .cumple-si { background: #d4edda !important; color: #155724; font-weight: bold; }
         .cumple-no { background: #f8d7da !important; color: #721c24; font-weight: bold; }
+
+        @media (max-width: 768px) {
+            aside { position: absolute; height: 100%; }
+            header { padding: 10px; }
+            .brand-title h2 { font-size: 1.1rem; }
+            .actions button { padding: 6px 8px; font-size: 0.65rem; }
+            .scroll-container { padding: 10px; }
+            .table-wrapper { overflow-x: auto; }
+        }
     </style>
 </head>
 <body>
 
+<div id="loginOverlay">
+    <h2>Hyundai Coatzacoalcos</h2>
+    <input type="password" id="passInput" placeholder="Contraseña Gerencia">
+    <button onclick="checkPassword()">INGRESAR</button>
+    <p id="passError" style="color: #ff6b6b; display: none; margin-top: 15px; font-weight: bold;">Acceso Denegado</p>
+</div>
+
 <aside id="sidebar">
-    <div class="sidebar-header">
-        <h1>MENÚ AUDITORÍA</h1>
-    </div>
+    <div class="sidebar-header"><h1>MENÚ AUDITORÍA</h1></div>
     <nav id="areaMenu"></nav>
 </aside>
 
@@ -197,10 +159,11 @@
     <header>
         <div class="brand-title">
             <button class="btn-menu" onclick="toggleMenu()">☰</button>
-            <h2>Hyundai Coatzacoalcos</h2>
+            <h2>Hyundai Coatza <span id="scoreDisplay" class="score-badge">0 / 0 = 0%</span></h2>
         </div>
         <div class="actions">
             <button class="btn-save" onclick="manualSave()">Guardar</button>
+            <button class="btn-clear" onclick="clearAllData()">Borrar Todo</button>
             <button class="btn-excel" onclick="exportExcel()">Excel</button>
             <button class="btn-pdf" onclick="exportPDF(false)">PDF Todo</button>
             <button class="btn-pdf-no" onclick="exportPDF(true)">Hallazgos NO</button>
@@ -209,32 +172,32 @@
 
     <div class="scroll-container">
         <div class="card">
-            <div class="current-area-banner">
-                <h3 id="currentAreaTitle">Cargando aplicación...</h3>
+            <div class="current-area-banner"><h3 id="currentAreaTitle">Seleccione un área para evaluar</h3></div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 20%;">Ubicación</th>
+                            <th style="width: 35%;">Aspecto</th>
+                            <th style="width: 15%;">Estado</th>
+                            <th style="width: 30%;">Observaciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
             </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th style="width: 20%;">Ubicación</th>
-                        <th style="width: 35%;">Aspecto</th>
-                        <th style="width: 15%;">Estado</th>
-                        <th style="width: 30%;">Observaciones</th>
-                    </tr>
-                </thead>
-                <tbody id="tableBody"></tbody>
-            </table>
         </div>
     </div>
 </main>
 
 <script>
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwIKmzFdPPArTV8m5feCKUFkhPye6HH6rSMz3hcChPuge6RW085bVh9DDSBzKZ7wc5C/exec';
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbylD68A0aG3blQ6j0Vtxa-GaFdOcprch4W0qp-8Blle8jKHOzu9gWWD8l0mqrb3N-ql/exec';
     
     const itVentas = ["Limpio", "Ordenado", "Escritorios en buen estado", "Equipo de cómputo funcionando", "Aire acondicionado funcionando", "Cables acomodados", "Teléfono funcionando", "Documentos ordenados", "Cajones ordenados", "Sin alimentos en el área", "Licencia visible", "Uniforme y gafete", "Uso de firma de correo oficial"];
     const itAdmin = ["Limpio", "Ordenado", "Documentos organizados", "Equipos funcionan", "Aire acondicionado funciona", "Sin alimentos", "Cajones ordenados", "Teléfono funciona", "Uniforme y gafete", "Cables acomodados", "Uso de firma de correo oficial"];
     const itPostventa = ["Limpio", "Ordenado", "Sin alimentos", "Aire acondicionado", "Gafete y uniforme", "Iluminación", "Escritorios en buen estado", "Equipo de cómputo funcionando", "Cables acomodados", "Teléfono funcionando", "Documentos ordenados", "Uso de firma de correo oficial"];
     const itTecnico = ["Limpio", "Herramientas en su lugar", "Equipo funciona", "Área segura", "Sin alimentos", "Iluminación", "Rampas funcionan", "Área ordenado", "Uniforme", "Medidas de seguridad", "Protección a autos", "Bitácoras de mantenimiento", "Sin filtraciones de agua", "Paredes pintadas", "Licencia vigente"];
-    
+
     const configuracionAreas = {
         "VENTAS": { subareas: ["ESCRITORIO 1", "ESCRITORIO 2", "ESCRITORIO 3", "ESCRITORIO 4", "ESCRITORIO 5", "ESCRITORIO 6", "BARRA", "RECEPCIÓN", "GERENCIA"], items: itVentas },
         "SNACK": { items: ["Limpio", "Máquina funciona", "Área ordenada", "Utensilios limpios", "Refrigerador funciona", "Aire acondicionado", "Sin comida caducada"] },
@@ -255,9 +218,35 @@
     };
 
     let currentArea = null;
-    let dataStore = {};
+    let dataStore = JSON.parse(localStorage.getItem('audit5s_coatza')) || {};
+    let totalItemsPosibles = 0;
+
+    function checkPassword() {
+        if(document.getElementById('passInput').value === 'GERENCIA123') {
+            document.getElementById('loginOverlay').style.display = 'none';
+        } else {
+            document.getElementById('passError').style.display = 'block';
+        }
+    }
+
+    function toggleMenu() { document.getElementById('sidebar').classList.toggle('collapsed'); }
+
+    function calculateTotalPossible() {
+        totalItemsPosibles = 0;
+        Object.keys(configuracionAreas).forEach(key => {
+            const area = configuracionAreas[key];
+            if(area.subareas) {
+                area.subareas.forEach(sub => {
+                    totalItemsPosibles += (Array.isArray(area.items) ? area.items.length : area.items[sub].length);
+                });
+            } else {
+                totalItemsPosibles += area.items.length;
+            }
+        });
+    }
 
     async function init() {
+        calculateTotalPossible();
         const menu = document.getElementById('areaMenu');
         Object.keys(configuracionAreas).forEach(a => {
             const btn = document.createElement('div');
@@ -267,24 +256,21 @@
             menu.appendChild(btn);
         });
 
-        document.getElementById('currentAreaTitle').innerText = "Cargando datos de la nube...";
+        // Intentar descargar datos remotos si no hay locales o para actualizar
         try {
             const response = await fetch(SCRIPT_URL);
-            const data = await response.json();
-            if(Object.keys(data).length > 0) {
-                dataStore = data;
+            const remoteData = await response.json();
+            if(remoteData && Object.keys(remoteData).length > 0) {
+                dataStore = remoteData;
+                localStorage.setItem('audit5s_coatza', JSON.stringify(dataStore));
             }
-        } catch (error) {
-            console.log("Iniciando con formato limpio o error de conexión.");
-        }
+        } catch(e) { console.log("Modo offline o sin datos en nube."); }
 
         loadArea("VENTAS");
+        updateComplianceScore();
     }
 
-    function toggleMenu() { document.getElementById('sidebar').classList.toggle('collapsed'); }
-
     function loadArea(name) {
-        if(currentArea !== null) saveCurrentAreaInfo();
         currentArea = name;
         document.getElementById('currentAreaTitle').innerText = "Área: " + name;
         document.querySelectorAll('.nav-item').forEach(i => i.classList.toggle('active', i.innerText === name));
@@ -297,17 +283,15 @@
             config.subareas.forEach(sub => {
                 const items = Array.isArray(config.items) ? config.items : config.items[sub];
                 items.forEach((asp, idx) => {
-                    const label = (idx === 0) ? sub : "";
-                    tbody.appendChild(createRow(label, asp, `${name}_${sub}_${idx}`, idx === 0));
+                    tbody.appendChild(createRow((idx === 0 ? sub : ""), asp, `${name}_${sub}_${idx}`, idx === 0));
                 });
             });
         } else {
             config.items.forEach((asp, idx) => {
-                const label = (idx === 0) ? name : "";
-                tbody.appendChild(createRow(label, asp, `${name}_${idx}`, idx === 0));
+                tbody.appendChild(createRow((idx === 0 ? name : ""), asp, `${name}_${idx}`, idx === 0));
             });
         }
-        loadAreaInfo();
+        fillFromStore();
     }
 
     function createRow(label, aspecto, rowId, isFirst) {
@@ -318,167 +302,167 @@
             <td>${label}</td>
             <td>${aspecto}</td>
             <td>
-                <select class="input-cumple" onchange="updateColor(this)">
+                <select class="input-cumple" onchange="updateCellData(this)">
                     <option value="">-</option>
                     <option value="SI">SI</option>
                     <option value="NO">NO</option>
                     <option value="N/A">N/A</option>
                 </select>
             </td>
-            <td><input type="text" class="input-obs" placeholder="..."></td>
+            <td><input type="text" class="input-obs" oninput="updateCellData(this)" placeholder="..."></td>
         `;
         return row;
     }
 
-    function updateColor(select) {
-        select.classList.remove('cumple-si', 'cumple-no');
-        if (select.value === "SI") select.classList.add('cumple-si');
-        else if (select.value === "NO") select.classList.add('cumple-no');
-    }
+    function updateCellData(element) {
+        const row = element.closest('tr');
+        const id = row.getAttribute('data-id');
+        const select = row.querySelector('.input-cumple');
+        const obs = row.querySelector('.input-obs').value;
 
-    function saveCurrentAreaInfo() {
-        if(!currentArea) return;
-        const rows = document.querySelectorAll("#tableBody tr[data-id]");
         if(!dataStore[currentArea]) dataStore[currentArea] = {};
-        rows.forEach(row => {
-            const id = row.getAttribute('data-id');
-            dataStore[currentArea][id] = {
-                cumple: row.querySelector('.input-cumple').value,
-                obs: row.querySelector('.input-obs').value || ""
-            };
-        });
+        dataStore[currentArea][id] = { cumple: select.value, obs: obs };
+        
+        select.classList.remove('cumple-si', 'cumple-no');
+        if(select.value === "SI") select.classList.add('cumple-si');
+        if(select.value === "NO") select.classList.add('cumple-no');
+
+        localStorage.setItem('audit5s_coatza', JSON.stringify(dataStore));
+        updateComplianceScore();
     }
 
-    function loadAreaInfo() {
-        const saved = dataStore[currentArea];
-        if(!saved) return;
-        document.querySelectorAll("#tableBody tr[data-id]").forEach(row => {
+    function fillFromStore() {
+        const areaData = dataStore[currentArea];
+        if(!areaData) return;
+        document.querySelectorAll("#tableBody tr").forEach(row => {
             const id = row.getAttribute('data-id');
-            if(saved[id]) {
+            if(areaData[id]) {
                 const sel = row.querySelector('.input-cumple');
-                sel.value = saved[id].cumple || "";
-                row.querySelector('.input-obs').value = saved[id].obs || "";
-                updateColor(sel);
+                sel.value = areaData[id].cumple || "";
+                row.querySelector('.input-obs').value = areaData[id].obs || "";
+                sel.classList.remove('cumple-si', 'cumple-no');
+                if(sel.value === "SI") sel.classList.add('cumple-si');
+                if(sel.value === "NO") sel.classList.add('cumple-no');
             }
         });
     }
 
-    async function manualSave() { 
-        saveCurrentAreaInfo(); 
-        
-        const btn = document.querySelector('.btn-save');
-        btn.innerText = "Guardando...";
-        
-        try {
-            await fetch(SCRIPT_URL, {
-                method: 'POST',
-                body: JSON.stringify(dataStore),
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+    function updateComplianceScore() {
+        let totalSi = 0;
+        Object.keys(dataStore).forEach(area => {
+            Object.values(dataStore[area]).forEach(val => {
+                if(val.cumple === "SI") totalSi++;
             });
-            alert("✅ Información sincronizada en la nube.");
-        } catch (error) {
-            alert("❌ Hubo un error al sincronizar con la nube.");
-        } finally {
-            btn.innerText = "Guardar";
+        });
+        const porc = totalItemsPosibles > 0 ? Math.round((totalSi / totalItemsPosibles) * 100) : 0;
+        document.getElementById('scoreDisplay').innerText = `${totalSi} / ${totalItemsPosibles} = ${porc}%`;
+    }
+
+    function clearAllData() {
+        if(confirm("¿Deseas BORRAR todos los datos capturados en todas las secciones?")) {
+            dataStore = {};
+            localStorage.removeItem('audit5s_coatza');
+            loadArea(currentArea);
+            updateComplianceScore();
         }
     }
 
-    function exportExcel() {
-        saveCurrentAreaInfo();
-        let exportData = [["Área", "Ubicación", "Aspecto", "Estado", "Observaciones"]];
-        Object.keys(configuracionAreas).forEach(aName => {
-            const dataDelArea = dataStore[aName] || {};
-            const config = configuracionAreas[aName];
-            
-            const processItems = (items, subName) => {
-                items.forEach((asp, idx) => {
-                    const rid = subName ? `${aName}_${subName}_${idx}` : `${aName}_${idx}`;
-                    const d = dataDelArea[rid] || {cumple:"", obs:""};
-                    exportData.push([aName, subName || "General", asp, d.cumple, d.obs]);
-                });
-            };
+    async function manualSave() {
+        const btn = document.querySelector('.btn-save');
+        btn.innerText = "Guardando...";
+        try {
+            await fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: JSON.stringify(dataStore),
+                headers: { 'Content-Type': 'text/plain' }
+            });
+            alert("✅ Información guardada correctamente en la nube.");
+        } catch(e) { alert("Error al conectar con el servidor."); }
+        btn.innerText = "Guardar";
+    }
 
-            if(config.subareas) config.subareas.forEach(s => processItems(Array.isArray(config.items) ? config.items : config.items[s], s));
-            else processItems(config.items);
+    function exportExcel() {
+        let exportData = [["ÁREA", "UBICACIÓN", "ASPECTO", "ESTADO", "OBSERVACIONES"]];
+        Object.keys(configuracionAreas).forEach(aName => {
+            const config = configuracionAreas[aName];
+            const areaData = dataStore[aName] || {};
+            const addRow = (sub, asp, rid) => {
+                const d = areaData[rid] || {cumple:"", obs:""};
+                exportData.push([aName, sub, asp, d.cumple, d.obs]);
+            };
+            if(config.subareas) {
+                config.subareas.forEach(s => {
+                    const items = Array.isArray(config.items) ? config.items : config.items[s];
+                    items.forEach((asp, i) => addRow(s, asp, `${aName}_${s}_${i}`));
+                });
+            } else {
+                config.items.forEach((asp, i) => addRow("GENERAL", asp, `${aName}_${i}`));
+            }
         });
         const ws = XLSX.utils.aoa_to_sheet(exportData);
         const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, ws, "Auditoria");
-        XLSX.writeFile(wb, "Auditoria_Hyundai.xlsx");
+        XLSX.utils.book_append_sheet(wb, ws, "Auditoria 5S");
+        XLSX.writeFile(wb, "Auditoria_5S_Hyundai_Coatza.xlsx");
     }
 
-    // FUNCIÓN PDF MEJORADA CON COLORES Y SEPARADORES
     function exportPDF(onlyNo) {
-        saveCurrentAreaInfo();
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF('p', 'mm', 'a4');
         let bodyData = [];
-        Object.keys(configuracionAreas).forEach(areaName => {
-            const config = configuracionAreas[areaName];
-            const dataDelArea = dataStore[areaName] || {};
-            let areaHasRows = false;
+
+        Object.keys(configuracionAreas).forEach(aName => {
+            const areaData = dataStore[aName] || {};
+            const config = configuracionAreas[aName];
             let areaRows = [];
 
-            const addRow = (sub, asp, rid) => {
-                const status = dataDelArea[rid]?.cumple || "-";
-                const obs = dataDelArea[rid]?.obs || "-";
-                if (onlyNo && status !== "NO") return;
-                areaRows.push([sub, asp, status, obs]);
-                areaHasRows = true;
+            const processRows = (sub, asp, rid) => {
+                const d = areaData[rid] || {cumple:"-", obs:"-"};
+                if(onlyNo && d.cumple !== "NO") return;
+                areaRows.push([sub, asp, d.cumple, d.obs]);
             };
 
             if(config.subareas) {
-                config.subareas.forEach(sub => {
-                    const items = Array.isArray(config.items) ? config.items : config.items[sub];
-                    items.forEach((asp, idx) => addRow(sub, asp, `${areaName}_${sub}_${idx}`));
+                config.subareas.forEach(s => {
+                    const items = Array.isArray(config.items) ? config.items : config.items[s];
+                    items.forEach((asp, i) => processRows(s, asp, `${aName}_${s}_${i}`));
                 });
             } else {
-                config.items.forEach((asp, idx) => addRow("General", asp, `${areaName}_${idx}`));
+                config.items.forEach((asp, i) => processRows("Gral", asp, `${aName}_${i}`));
             }
 
-            if(areaHasRows) {
-                // Fila de encabezado de área (Azul Hyundai)
-                bodyData.push([{ content: areaName, colSpan: 4, styles: { fillColor: [0, 44, 95], textColor: [255,255,255], fontStyle: 'bold', halign: 'center' } }]);
+            if(areaRows.length > 0) {
+                bodyData.push([{content: aName, colSpan: 4, styles: {fillColor: [0, 44, 95], textColor: 255, fontStyle: 'bold', halign: 'center'}}]);
                 bodyData.push(...areaRows);
             }
         });
 
-        doc.setFontSize(16);
+        doc.setFontSize(14);
         doc.setTextColor(0, 44, 95);
-        doc.text("Hyundai Coatzacoalcos - Reporte Auditoría 5S", 14, 15);
+        doc.text(onlyNo ? "Hallazgos Críticos (NO) - Hyundai Coatzacoalcos" : "Auditoría 5S Completa - Hyundai Coatzacoalcos", 14, 15);
         
         doc.autoTable({
-            head: [["UBICACIÓN", "ASPECTO A EVALUAR", "ESTADO", "OBSERVACIONES"]],
+            head: [['UBICACIÓN', 'ASPECTO A EVALUAR', 'ESTADO', 'OBSERVACIONES']],
             body: bodyData,
-            startY: 25,
+            startY: 22,
             theme: 'grid',
             styles: { fontSize: 7, cellPadding: 2 },
             headStyles: { fillColor: [0, 170, 210], textColor: 255 },
-            columnStyles: {
-                0: { cellWidth: 25 },
-                1: { cellWidth: 'auto' },
-                2: { cellWidth: 15, halign: 'center' },
-                3: { cellWidth: 40 }
-            },
             didParseCell: function (data) {
-                // Colores para los estados SI / NO
                 if (data.section === 'body' && data.column.index === 2) {
-                    if (data.cell.raw === 'SI') {
-                        data.cell.styles.fillColor = [212, 237, 218]; // Verde suave
-                        data.cell.styles.textColor = [21, 87, 36];
-                    } else if (data.cell.raw === 'NO') {
-                        data.cell.styles.fillColor = [248, 215, 218]; // Rojo suave
+                    if (data.cell.raw === 'SI') data.cell.styles.textColor = [21, 87, 36];
+                    if (data.cell.raw === 'NO') {
+                        data.cell.styles.fillColor = [248, 215, 218];
                         data.cell.styles.textColor = [114, 28, 36];
                         data.cell.styles.fontStyle = 'bold';
                     }
                 }
             }
         });
-        doc.save(onlyNo ? "Hallazgos_Criticos_NO.pdf" : "Auditoria_Hyundai_Completa.pdf");
+        doc.save(onlyNo ? "Hallazgos_NO_5S.pdf" : "Auditoria_Completa_5S.pdf");
     }
 
     window.onload = init;
 </script>
-
 </body>
 </html>
